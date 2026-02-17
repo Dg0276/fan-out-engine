@@ -1,0 +1,10 @@
+{
+  "type": "record",
+  "name": "FanOutRecord",
+  "namespace": "com.fanout",
+  "fields": [
+    {"name": "id", "type": "string"},
+    {"name": "timestamp", "type": "string"},
+    {"name": "payload", "type": {"type": "map", "values": "string"}}
+  ]
+}

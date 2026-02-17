@@ -1,0 +1,32 @@
+input:
+  filePath: "data/sample_records.csv"
+  format: "CSV"   # CSV | JSONL | FIXED_WIDTH
+
+sinks:
+  rest:
+    enabled: true
+    rateLimit: 50       # requests/sec
+    queueSize: 5000
+  grpc:
+    enabled: true
+    rateLimit: 200
+    queueSize: 10000
+  mq:
+    enabled: true
+    rateLimit: 500
+    queueSize: 20000
+  wideDb:
+    enabled: true
+    rateLimit: 1000
+    queueSize: 50000
+
+threadPool:
+  size: 100
+
+retry:
+  maxAttempts: 3
+  initialDelayMs: 100
+  backoffMultiplier: 3   # 100ms -> 300ms -> 900ms
+
+metrics:
+  reportIntervalSeconds: 5
